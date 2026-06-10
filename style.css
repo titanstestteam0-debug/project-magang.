@@ -1,0 +1,254 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0a0605;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  font-family: 'IM Fell English', serif;
+}
+
+.aleph-card {
+  background: linear-gradient(160deg, #1a0f0a 0%, #110a06 40%, #0e0d12 100%);
+  color: #e8ddd0;
+  max-width: 960px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  border: 1px solid #5a3a28;
+  min-height: 580px;
+}
+
+.bg-texture {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(90,40,20,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(60,40,80,0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(40,10,10,0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Decorative corner marks */
+.corner { position: absolute; width: 18px; height: 18px; }
+.corner::before, .corner::after { content:''; position:absolute; background:#8b3a20; }
+.corner::before { width:100%; height:1px; }
+.corner::after  { width:1px; height:100%; }
+.corner.tl { top:10px; left:10px; }
+.corner.tr { top:10px; right:10px; transform: scaleX(-1); }
+.corner.bl { bottom:10px; left:10px; transform: scaleY(-1); }
+.corner.br { bottom:10px; right:10px; transform: scale(-1); }
+
+/* LEFT PANEL */
+.left-panel {
+  padding: 32px 22px 28px;
+  border-right: 1px solid #3a2518;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 1;
+}
+
+.game-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #7a5a40;
+  text-transform: uppercase;
+  border-bottom: 1px solid #3a2518;
+  padding-bottom: 12px;
+}
+
+.char-name {
+  font-family: 'Cinzel', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: #f0e0c8;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(180,80,40,0.35);
+  letter-spacing: 1px;
+}
+.char-name .accent { color: #c0392b; font-size: 50px; }
+
+.stats-block { display: flex; flex-direction: column; gap: 13px; }
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  letter-spacing: 2.5px;
+  color: #907060;
+  text-transform: uppercase;
+}
+.stat-icon {
+  width: 22px; height: 22px;
+  background: #2a160c;
+  border: 1px solid #5a3a28;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.stat-val { color: #e0c8b0; font-weight: 600; margin-left: 2px; }
+
+.rarity-gems { display: flex; gap: 5px; }
+.gem {
+  width: 15px; height: 15px;
+  background: radial-gradient(circle at 35% 30%, #f06060, #8b1a1a);
+  border-radius: 3px;
+  border: 1px solid #b03030;
+  box-shadow: 0 0 6px rgba(180,40,40,0.5), inset 0 1px 0 rgba(255,180,180,0.2);
+}
+
+.portrait-box{
+  position:relative;
+  overflow:hidden;
+  min-height:360px;
+  border-radius:12px;
+  border:1px solid #4a2a1b;
+  background:
+  radial-gradient(circle at 50% 35%,
+  rgba(180,60,40,.22),
+  rgba(25,12,8,.95) 70%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+.portrait-box::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at center,
+  rgba(255,120,80,.12),
+  transparent 65%);
+  z-index:1;
+}
+
+.portrait-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  z-index:2;
+  filter:
+  drop-shadow(0 0 30px rgba(255,80,60,.35))
+  contrast(1.05)
+  brightness(.98);
+  transform:scale(1.05);
+}
+
+.portrait-label{
+  position:relative;
+  z-index:3;
+  width:100%;
+  text-align:center;
+  padding:10px 0;
+  letter-spacing:2px;
+  font-size:10px;
+  color:#c8a878;
+  background:linear-gradient(
+  to top,
+  rgba(10,8,8,.95),
+  transparent
+  );
+}
+
+.info-box {
+  background: rgba(90,40,20,0.12);
+  border: 1px solid #4a2e18;
+  border-radius: 6px;
+  padding: 13px 15px;
+}
+.info-row { margin-bottom: 8px; }
+.info-row:last-child { margin-bottom: 0; }
+.info-label {
+  color: #7a5a40;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 9.5px;
+  margin-bottom: 2px;
+}
+.info-val { color: #e0c8b0; font-size: 13px; }
+
+/* RIGHT PANEL */
+.right-panel {
+  padding: 32px 32px 28px;
+  z-index: 1;
+  position: relative;
+  display: flex; flex-direction: column; gap: 24px;
+  overflow-y: auto;
+}
+
+.lore-section {}
+
+.lore-title {
+  font-family: 'Cinzel', serif;
+  font-size: 14.5px;
+  color: #c8a878;
+  display: flex; align-items: center; gap: 9px;
+  border-bottom: 1px solid #3a2518;
+  padding-bottom: 7px;
+  margin-bottom: 11px;
+}
+.ornament { color: #8b1a1a; font-size: 17px; line-height: 1; }
+
+.lore-body {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #bfafa0;
+  text-align: justify;
+}
+.keyword { color: #d4a060; font-style: italic; }
+
+.divider {
+  display: flex; align-items: center; gap: 10px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: #2a1810;
+}
+.divider-glyph { color: #5a3028; font-size: 14px; }
+
+.action-bar {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #2a1810;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+
+.action-btn {
+  font-family: 'IM Fell English', serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  background: rgba(90,40,20,0.25);
+  border: 1px solid #5a3028;
+  color: #c8a878;
+  padding: 7px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.action-btn:hover { background: rgba(140,60,30,0.35); color: #f0d4a0; }
+
+/* Scroll */
+.right-panel::-webkit-scrollbar { width: 4px; }
+.right-panel::-webkit-scrollbar-track { background: transparent; }
+.right-panel::-webkit-scrollbar-thumb { background: #3a2518; border-radius: 2px; }
+
+/* Responsive */
+@media (max-width: 680px) {
+  .aleph-card { grid-template-columns: 1fr; }
+  .left-panel { border-right: none; border-bottom: 1px solid #3a2518; }
+  .portrait-box { min-height: 120px; }
+}
